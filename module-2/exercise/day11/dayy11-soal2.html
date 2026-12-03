@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Testimonials from graduates of a web development bootcamp."
+    />
+    <title>Graduate Testimonials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Barlow Semi Condensed", Arial, sans-serif;
+        color: #48556a;
+        background: #ecf2f8;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        place-items: center;
+        margin: 0;
+        padding: 48px 24px;
+        background: #ecf2f8;
+      }
+
+      .testimonials {
+        display: grid;
+        width: min(100%, 1110px);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .testimonial {
+        position: relative;
+        z-index: 0;
+        min-width: 0;
+        padding: 26px 32px 28px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 18px 34px rgb(72 85 106 / 12%);
+      }
+
+      .testimonial--daniel {
+        grid-area: 1 / 1 / 2 / 3;
+        background: #7541c8;
+        color: #fff;
+      }
+
+      .testimonial--jonathan {
+        grid-area: 1 / 3 / 2 / 4;
+        background: #48556a;
+        color: #fff;
+      }
+
+      .testimonial--jeanette {
+        grid-area: 2 / 1 / 3 / 2;
+      }
+
+      .testimonial--patrick {
+        grid-area: 2 / 2 / 3 / 4;
+        background: #19212e;
+        color: #fff;
+      }
+
+      .testimonial--kira {
+        grid-area: 1 / 4 / 3 / 5;
+      }
+
+      .testimonial--daniel::before {
+        position: absolute;
+        z-index: 0;
+        top: -55px;
+        right: 24px;
+        color: rgb(255 255 255 / 28%);
+        content: "“";
+        font-family: Georgia, serif;
+        font-size: 300px;
+        line-height: 1;
+      }
+
+      .testimonial > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .graduate {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .graduate_photo {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        border: 2px solid rgb(255 255 255 / 55%);
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .testimonial--daniel .graduate_photo,
+      .testimonial--patrick .graduate_photo {
+        border-color: #a775f1;
+      }
+
+      .graduate_name,
+      .graduate_status {
+        display: block;
+        margin: 0;
+      }
+
+      .graduate_name {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+
+      .graduate_status {
+        margin-top: 3px;
+        color: rgb(255 255 255 / 55%);
+        font-size: 11px;
+        line-height: 1.1;
+      }
+
+      .testimonial--jeanette .graduate_status,
+      .testimonial--kira .graduate_status {
+        color: #9aa4b2;
+      }
+
+      .testimonial_title {
+        position: relative;
+        margin: 0 0 16px;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .testimonial_quote {
+        position: relative;
+        margin: 0;
+        color: rgb(255 255 255 / 70%);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+
+      .testimonial--jeanette .testimonial_quote,
+      .testimonial--kira .testimonial_quote {
+        color: #6f7a8c;
+      }
+
+      @media (max-width: 1050px) {
+        .testimonials {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .testimonial--daniel,
+        .testimonial--patrick,
+        .testimonial--kira {
+          grid-area: auto;
+          grid-column: span 2;
+        }
+
+        .testimonial--jonathan,
+        .testimonial--jeanette {
+          grid-area: auto;
+        }
+
+        .testimonial--kira {
+          grid-row: auto;
+        }
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 71px 24px;
+        }
+
+        .testimonials {
+          width: min(100%, 343px);
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+
+        .testimonial,
+        .testimonial--daniel,
+        .testimonial--jonathan,
+        .testimonial--jeanette,
+        .testimonial--patrick,
+        .testimonial--kira {
+          grid-area: auto;
+          grid-column: auto;
+        }
+
+        .testimonial {
+          padding: 26px 32px 30px;
+        }
+
+        .testimonial--daniel::before {
+          right: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="testimonials" aria-label="Graduate testimonials">
+      <article class="testimonial testimonial--daniel">
+        <header class="graduate">
+          <img
+            class="graduate_photo"
+            src="https://randomuser.me/api/portraits/men/32.jpg"
+            alt="Daniel Clifford"
+          />
+          <div>
+            <p class="graduate_name">Daniel Clifford</p>
+            <p class="graduate_status">Verified Graduate</p>
+          </div>
+        </header>
+        <h1 class="testimonial_title">
+          I received a job offer mid-course, and the subjects I learned were
+          current, if not more so, in the company I joined. I honestly feel I
+          got every penny’s worth.
+        </h1>
+        <p class="testimonial_quote">
+          “I was an EMT for many years before I joined the bootcamp. I’ve been
+          looking to make a transition and have heard some people who had an
+          amazing experience here. I signed up for the free intro course and
+          found it incredibly fun! I enrolled shortly thereafter. The next 12
+          weeks was the best, and most grueling, time of my life. Since
+          completing the course, I’ve successfully switched careers, working as
+          a Software Engineer at a VR startup.”
+        </p>
+      </article>
+
+      <article class="testimonial testimonial--jonathan">
+        <header class="graduate">
+          <img
+            class="graduate_photo"
+            src="https://randomuser.me/api/portraits/men/46.jpg"
+            alt="Jonathan Walters"
+          />
+          <div>
+            <p class="graduate_name">Jonathan Walters</p>
+            <p class="graduate_status">Verified Graduate</p>
+          </div>
+        </header>
+        <h2 class="testimonial_title">
+          The team was very supportive and kept me motivated
+        </h2>
+        <p class="testimonial_quote">
+          “I started as a total newbie with virtually no coding skills. I now
+          work as a mobile engineer for a big company. This was one of the best
+          investments I’ve made in myself.”
+        </p>
+      </article>
+
+      <article class="testimonial testimonial--jeanette">
+        <header class="graduate">
+          <img
+            class="graduate_photo"
+            src="https://randomuser.me/api/portraits/women/44.jpg"
+            alt="Jeanette Harmon"
+          />
+          <div>
+            <p class="graduate_name">Jeanette Harmon</p>
+            <p class="graduate_status">Verified Graduate</p>
+          </div>
+        </header>
+        <h2 class="testimonial_title">
+          An overall wonderful and rewarding experience
+        </h2>
+        <p class="testimonial_quote">
+          “Thank you for the wonderful experience! I now have a job I really
+          enjoy, and make a good living while doing something I love.”
+        </p>
+      </article>
+
+      <article class="testimonial testimonial--patrick">
+        <header class="graduate">
+          <img
+            class="graduate_photo"
+            src="https://randomuser.me/api/portraits/men/75.jpg"
+            alt="Patrick Abrams"
+          />
+          <div>
+            <p class="graduate_name">Patrick Abrams</p>
+            <p class="graduate_status">Verified Graduate</p>
+          </div>
+        </header>
+        <h2 class="testimonial_title">
+          Awesome teaching support from TAs who did the bootcamp themselves.
+          Getting guidance from them and learning from their experiences was
+          easy.
+        </h2>
+        <p class="testimonial_quote">
+          “The staff seem genuinely concerned about my progress, which I find
+          really refreshing. The program gave me the confidence necessary to be
+          able to go out in the world and present myself as a capable junior
+          developer. The standard is above the rest. You will get the personal
+          attention you need from an incredible community of smart and amazing
+          people.”
+        </p>
+      </article>
+
+      <article class="testimonial testimonial--kira">
+        <header class="graduate">
+          <img
+            class="graduate_photo"
+            src="https://randomuser.me/api/portraits/women/68.jpg"
+            alt="Kira Whittle"
+          />
+          <div>
+            <p class="graduate_name">Kira Whittle</p>
+            <p class="graduate_status">Verified Graduate</p>
+          </div>
+        </header>
+        <h2 class="testimonial_title">
+          Such a life-changing experience. Highly recommended!
+        </h2>
+        <p class="testimonial_quote">
+          “Before joining the bootcamp, I’ve never written a line of code. I
+          needed some structure from professionals who can help me learn
+          programming step by step. I was encouraged to enroll by a former
+          student of theirs who can only say wonderful things about the
+          program. The entire curriculum and staff did not disappoint. They
+          were very hands-on and I never had to wait long for assistance. The
+          agile team project, in particular, was outstanding. It took my
+          learning to the next level in a way that no tutorial could ever have.
+          In fact, I’ve often referred to it during interviews as an example of
+          my development experience. It certainly helped me land a job as a
+          full-stack developer after receiving multiple offers. 100% recommend!”
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
